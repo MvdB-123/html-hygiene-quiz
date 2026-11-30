@@ -119,6 +119,12 @@ pre.code{font-family:var(--mono);font-size:.88rem;background:#0e2a47;color:#e9f1
 .live-h{margin:0 0 8px;font-size:.95rem}.live-h strong{display:block}
 .live-p{margin:8px 0 0;font-size:.82rem;color:#4a627c}
 .stat{margin:10px 0 0;font-size:.85rem;color:#4a627c}.stat.bad{color:var(--bad)}
+body.viewer #start,body.viewer #quiz,body.viewer #result{display:none !important}
+body.viewer .board{margin-top:0;font-size:1.6rem;padding:24px 28px}
+body.viewer .board h2{font-size:2rem}
+body.viewer .brow{padding:14px 0}
+.sum{margin:0 0 8px;color:#4a627c;font-size:.95rem}
+body.viewer .sum{font-size:1.2rem}
 @media (max-width:480px){h1{font-size:1.6rem}.card{padding:18px}}
 </style>
 </head>
@@ -190,7 +196,7 @@ pre.code{font-family:var(--mono);font-size:.88rem;background:#0e2a47;color:#e9f1
       <div class="actions"><button class="btn" id="again">Opnieuw proberen</button></div>
     </section>
   </main>
-  <aside class="board" id="board" hidden aria-live="polite"><h2>Live scorelijst</h2><div id="boardList"></div><p class="stat" id="liveStat"></p></aside>
+  <aside class="board" id="board" hidden aria-live="polite"><h2>Live scorelijst</h2><p class="sum" id="sum"></p><div id="boardList"></div><p class="stat" id="liveStat"></p></aside>
 </div>
 
 <script>
@@ -468,7 +474,7 @@ $("again").addEventListener("click",start);
 var BROKERS=["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://test.mosquitto.org:8081/mqtt"];
 var qs=new URLSearchParams(location.search);
 if(qs.get("broker"))BROKERS=[qs.get("broker")];
-var myName="", roomCode="", cli=null, bi=0, peers={}, myId=Math.random().toString(36).slice(2,10), hb=null, connected=false, failCount=0;
+var viewer=!!qs.get("kijk"), myName="", roomCode="", cli=null, bi=0, peers={}, myId=Math.random().toString(36).slice(2,10), hb=null, connected=false, failCount=0;
 function liveCount(){return answers.filter(Boolean).length}
 function liveScore(){return answers.filter(function(a){return a&&a.ok}).length}
 function topic(){return "nww-htmlquiz/v1/"+roomCode}
@@ -526,13 +532,13 @@ function nextBroker(){
 }
 function drawBoard(){
   var box=$("board");
-  if(!myName||!roomCode)return;
+  if((!myName&&!viewer)||!roomCode)return;
   var now=Date.now(),list=[];
   Object.keys(peers).forEach(function(id){
     if(now-peers[id].seen>(peers[id].d.done?900000:20000)){delete peers[id];return}
     list.push({id:id,d:peers[id].d,me:id===myId});
   });
-  if(connected&&!peers[myId])list.push({id:myId,d:{name:myName,n:liveCount(),score:liveScore(),total:Q.length,done:lastDone,t:0},me:true});
+  if(connected&&myName&&!peers[myId])list.push({id:myId,d:{name:myName,n:liveCount(),score:liveScore(),total:Q.length,done:lastDone,t:0},me:true});
   list.sort(function(a,b){
     var A=a.d,B=b.d;
     if(!!A.done!==!!B.done)return A.done?-1:1;
@@ -547,8 +553,11 @@ function drawBoard(){
     row.appendChild(el("span","st",pr.done?(pr.score||0)+" van "+total+" goed":"bezig: vraag "+Math.min((pr.n||0)+1,total)+" van "+total));
     L.appendChild(row);
   });
+  var fin=list.filter(function(p){return p.d.done}).length;
+  if($("sum"))$("sum").textContent=list.length+" deelnemers, "+fin+" klaar";
   box.hidden=false;
 }
+if(viewer){document.body.classList.add("viewer");roomCode=(qs.get("room")||"algemeen").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,24)||"algemeen";$("board").hidden=false;connect()}
 window.addEventListener("beforeunload",function(){if(cli){try{cli.end(true)}catch(e){}}});
 
 </script>
