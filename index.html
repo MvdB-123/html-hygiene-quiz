@@ -527,7 +527,7 @@ function connect(){
 function nextBroker(){
   try{cli.end(true)}catch(e){}
   failCount++;bi++;
-  if(failCount>=BROKERS.length){setStatus("De live scorelijst is niet bereikbaar (mogelijk geblokkeerd door een firewall). De quiz werkt gewoon, alleen zonder scorelijst.",true);$("board").hidden=false;$("boardList").innerHTML="";return}
+  if(failCount>=BROKERS.length){setStatus(viewer?"De live scorelijst is niet bereikbaar vanaf dit netwerk of dit apparaat (mogelijk geblokkeerd door een firewall). Probeer een privételefoon, mobiele data of een hotspot.":"De live scorelijst is niet bereikbaar (mogelijk geblokkeerd door een firewall). De quiz werkt gewoon, alleen zonder scorelijst.",true);$("board").hidden=false;$("boardList").innerHTML="";return}
   connect();
 }
 function drawBoard(){
