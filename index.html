@@ -257,7 +257,7 @@ var Q = [
    a:1,
    e:"Word stopt veel verborgen opmaak in de tekst, zoals lettertypen, kleuren, regelafstand en eigen koppen die niet kloppen met het CMS. Plakken zonder opmaak haalt dat allemaal weg. Ctrl+Shift+V is het snelst, een omweg via Kladblok werkt ook. Let op: daarna zijn ook koppen, lijsten, vet en links weg. Pas die opnieuw toe met de stijlen en knoppen van het CMS. Kijk na het plakken even in Broncode of er geen rommel is blijven staan." },
 
- { t:"Klik op de regel met onzichtbare rommel. Zo ziet de Source-weergave in het CMS eruit.",
+ { t:"Klik op de regel met onzichtbare rommel. Zo ziet de HTML-weergave in het CMS eruit.",
    type:"spot",
    lines:[ "<ul>",
            "  <li>Reis zo veel mogelijk samen met iemand die u kent.</li>",
@@ -265,7 +265,7 @@ var Q = [
            "  <li>Neem geen pakketjes van anderen mee.</li>",
            "</ul>" ],
    a:2,
-   e:"&nbsp; is een harde spatie. Hij is onzichtbaar, maar zit als extra teken in de tekst en voorkomt dat een regel op die plek mag afbreken. Hij sluipt er vaak in bij plakken of bij extra spaties typen, en in Liferay komt dat veel voor, vooral in opsommingen. Open bij twijfel de Source-weergave en verwijder de &nbsp;. Een gewone spatie tussen woorden is genoeg." },
+   e:"&nbsp; is een harde spatie. Hij is onzichtbaar, maar zit als extra teken in de tekst en voorkomt dat een regel op die plek mag afbreken. Hij sluipt er vaak in bij plakken of bij extra spaties typen, en in Liferay komt dat veel voor, vooral in opsommingen. Open bij twijfel de HTML-weergave en verwijder de &nbsp;. Een gewone spatie tussen woorden is genoeg." },
 
  { t:"De sluitingsdagen van de ambassade staan zo in het CMS. Wat is het probleem?",
    type:"choice",
@@ -294,14 +294,14 @@ var Q = [
    a:1,
    e:"Deze link heeft geen tekst: tussen <a> en </a> staat alleen een spatie. Schermlezers melden zo\u2019n link als \u201Clink\u201D zonder naam of lezen de URL voor, en voor toetsenbordgebruikers is het een extra stop zonder betekenis. Zo\u2019n link kan ontstaan bij het bewerken van een linktekst. Verwijder de lege link, of zet de goede tekst erin."},
 
- { t:"Hoe erg is dit? Je ziet het in de Source-weergave van het CMS.",
+ { t:"Hoe erg is dit? Je ziet het in de HTML-weergave van het CMS.",
    type:"choice", fixed:true,
    code:"<p>Voor een Nederlands paspoort heeft u verschillende documenten nodig.</p>\n\n<h3></h3>",
    o:[ "Doodzonde: direct herstellen", "Vervuiling: meteen opruimen", "Prima: laten staan" ],
    a:0,
    e:"Een lege kop is een doodzonde. Een schermlezer meldt een kop waar niets staat, en het systeem maakt er een sectie zonder naam van. Verwijder de lege kop, of vul hem met een echte koptekst." },
 
- { t:"Is dit oké? Je ziet het in de Source-weergave van het CMS.",
+ { t:"Is dit oké? Je ziet het in de HTML-weergave van het CMS.",
    type:"choice", fixed:true,
    code:"<p style=\"margin-bottom: 11.0px;\"><span style=\"font-size: 11.0pt;\"><span style=\"line-height: 107.0%;\"><span style=\"font-family: Calibri, sans-serif;\">Het consulaat is gesloten.</span></span></span></p>",
    o:[ "Ja, dit hoort bij een gewone alinea.",
@@ -310,21 +310,21 @@ var Q = [
    a:1,
    e:"Je herkent geplakte Word-opmaak aan style=\u201C\u2026\u201D, Calibri en lege spans. Het eigen lettertype, de grootte en de regelafstand overschrijven de huisstijl van de site. Herstel het meteen: verwijder de tekst, plak opnieuw zonder opmaak (Ctrl+Shift+V) en pas daarna de stijlen van het CMS toe." },
 
- { t:"Hoe erg is dit? Je ziet het in de Source-weergave van het CMS.",
+ { t:"Hoe erg is dit? Je ziet het in de HTML-weergave van het CMS.",
    type:"choice", fixed:true,
    code:"<p>U krijgt een e-mail als uw nieuwe paspoort klaar is.</p>\n\n<p></p>",
    o:[ "Doodzonde: direct herstellen", "Vervuiling: meteen opruimen", "Prima: laten staan" ],
    a:1,
    e:"Een lege alinea ontstaat vaak als iemand een of twee keer extra op Enter drukt voor witruimte. Het is geen ramp, maar het is rommel in de code. De witruimte tussen alinea’s regelt de opmaak van de site zelf. Verwijder de lege alinea." },
 
- { t:"Hoe erg is dit? Je ziet het in de Source-weergave van het CMS.",
+ { t:"Hoe erg is dit? Je ziet het in de HTML-weergave van het CMS.",
    type:"choice", fixed:true,
    code:"<div class=\"notification--info\">Inkomstenbelasting uit box 3 wordt ook wel vermogensbelasting genoemd.</div>",
    o:[ "Doodzonde: direct herstellen", "Vervuiling: meteen opruimen", "Prima: laten staan" ],
    a:2,
-   e:"Dit is de standaard notificatie (let op-tekst), hier met het type 'info'. De opbouw hoort zo en je hoeft er niets aan te doen. Niet alles in de Source-weergave dat je niet herkent is rommel. Maak meldingen altijd met de styling van het CMS." },
+   e:"Dit is de standaard notificatie (let op-tekst), hier met het type 'info'. De opbouw hoort zo en je hoeft er niets aan te doen. Niet alles in de HTML-weergave dat je niet herkent is rommel. Maak let op-teksten altijd met de styling van het CMS." },
 
- { t:"Je ziet dit in de Source-weergave van het CMS. Wat doe je?",
+ { t:"Je ziet dit in de HTML-weergave van het CMS. Wat doe je?",
    type:"choice",
    code:"<p>U krijgt een e-mail als uw nieuwe paspoort klaar is.<br /><br />\nU moet uw nieuwe document binnen 3 maanden ophalen.<br /></p>",
    o:[ "Niets, het ziet er goed uit op de pagina.",
@@ -338,11 +338,11 @@ var Q = [
  { t:"Je zet een inleidende alinea boven de eerste kop van de pagina. Wat gebeurt er voor de interne AI-assistent voor voorlichters?",
    type:"choice",
    o:[ "De alinea wordt de samenvatting van de pagina.",
-       "De alinea gaat verloren, tenzij het een standaard meldingsbalk is.",
+       "De alinea gaat verloren, tenzij het een let op-tekst is.",
        "De alinea wordt onder elke kop herhaald.",
        "Er verandert niets." ],
    a:1,
-   e:"Het systeem vindt secties aan de hand van koppen. Tekst boven de eerste kop hoort bij geen enkele sectie en valt weg. De uitzondering is een melding in de standaard meldingsbalk van de site. Zet je inleiding dus onder een echte kop." }
+   e:"Het systeem vindt secties aan de hand van koppen. Tekst boven de eerste kop hoort bij geen enkele sectie en valt weg. De uitzondering is een standaard let op-tekst van de site. Zet je inleiding dus onder een echte kop." }
 ];
 
 /* ----- Hulpfuncties ----- */
